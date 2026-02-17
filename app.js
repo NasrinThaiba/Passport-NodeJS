@@ -5,13 +5,18 @@ const passport = require("./passport");
 const mongoose = require("mongoose");
 const User = require("./models/User");
 
+require("dotenv").config();
+
 const app = express();
 
-mongoose.connect(DB)
+const DB_URL = process.env.DB_URL;
+const PORT = process.env.PORT;
+const secretKey = process.env.Secret_key;
+
+mongoose.connect(DB_URL)
 .then(() => console.log(" DB connected successfully!"))
 .catch((err) => console.log("Mongoose Error", err));
 
-const PORT = 3000;
 
 app.set("view engine", "ejs");
 
@@ -20,7 +25,7 @@ app.use(express.static("public"));
 app.use(express.urlencoded({extended : true}));
 
 app.use(session({
-    secret : "secret123",
+    secret : secretKey,
     resave : false,
     saveUninitialized : false,
 }))
